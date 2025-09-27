@@ -1,0 +1,174 @@
+# NestJS Mastery Project - Cursor Rules
+
+## Project Overview
+
+This is a comprehensive NestJS application demonstrating enterprise-level best practices with TypeORM, PostgreSQL, Redis, and modern web development patterns.
+
+## Code Organization & Architecture
+
+### Module Structure
+
+- Follow the established module pattern: `controller`, `service`, `module` files
+- Place DTOs in `src/dto/` with naming convention: `create-*.dto.ts`, `update-*.dto.ts`
+- Entities go in `src/entities/` with `.entity.ts` suffix
+- Guards in `src/guards/`, filters in `src/filters/`, interceptors in `src/interceptors/`
+- Use feature modules in `src/modules/` with clear separation of concerns
+
+### File Naming Conventions
+
+- Controllers: `*.controller.ts`
+- Services: `*.service.ts`
+- Modules: `*.module.ts`
+- DTOs: `create-*.dto.ts`, `update-*.dto.ts`, `*.dto.ts`
+- Entities: `*.entity.ts`
+- Guards: `*.guard.ts`
+- Filters: `*.filter.ts`
+- Interceptors: `*.interceptor.ts`
+
+## TypeScript & Validation
+
+### DTOs and Validation
+
+- Always use `class-validator` decorators for input validation
+- Include `@ApiProperty()` and `@ApiPropertyOptional()` from `@nestjs/swagger`
+- Use proper TypeScript types and interfaces
+- Include validation examples in `@ApiProperty({ example: 'value' })`
+- Use `@IsOptional()` for optional fields
+- Apply appropriate validation decorators: `@IsEmail()`, `@IsString()`, `@MinLength()`, etc.
+
+### Entity Design
+
+- Use TypeORM decorators properly: `@Entity()`, `@Column()`, `@PrimaryGeneratedColumn('uuid')`
+- Include `@CreateDateColumn()` and `@UpdateDateColumn()` for timestamps
+- Use `@Exclude()` from `class-transformer` for sensitive fields like passwords
+- Implement proper relationships with `@OneToMany()`, `@ManyToOne()`, etc.
+- Add entity hooks like `@BeforeInsert()`, `@BeforeUpdate()` when needed
+- Use UUID primary keys: `@PrimaryGeneratedColumn('uuid')`
+
+## API Design & Documentation
+
+### Controller Patterns
+
+- Use `@ApiTags()` for Swagger grouping
+- Add `@ApiOperation()` with clear summaries
+- Include `@ApiResponse()` for different status codes
+- Use `@ApiBearerAuth()` for protected endpoints
+- Apply `@UseGuards()` for authentication/authorization
+- Use `@CurrentUser()` decorator to get authenticated user
+
+### HTTP Methods & Status Codes
+
+- Follow RESTful conventions
+- Use appropriate HTTP methods (GET, POST, PUT, PATCH, DELETE)
+- Return proper status codes (200, 201, 400, 401, 403, 404, 409, 500)
+- Include meaningful error messages
+
+### Global Configuration
+
+- API prefix: `api/v1`
+- Enable global validation with whitelist and transform
+- Use global exception filters and interceptors
+- Include CORS configuration
+- Add rate limiting with `@nestjs/throttler`
+
+## Security Best Practices
+
+### Authentication & Authorization
+
+- Use JWT with proper expiration times
+- Hash passwords with bcrypt (salt rounds: 12)
+- Implement refresh token functionality
+- Use guards for route protection: `JwtAuthGuard`, `RolesGuard`
+- Never expose sensitive data in responses
+
+### Input Validation & Security
+
+- Always validate and sanitize inputs
+- Use `whitelist: true` and `forbidNonWhitelisted: true` in ValidationPipe
+- Implement proper error handling without information leakage
+- Use environment variables for sensitive configuration
+
+## Database & Performance
+
+### TypeORM Best Practices
+
+- Use repository pattern for database operations
+- Implement proper entity relationships
+- Use database migrations for schema changes
+- Add indexes for frequently queried fields
+- Use transactions for complex operations
+
+### Caching & Performance
+
+- Implement Redis caching for frequently accessed data
+- Use proper database query optimization
+- Implement pagination for list endpoints
+- Use lazy loading for relationships when appropriate
+
+## Error Handling & Logging
+
+### Exception Handling
+
+- Use custom exception filters: `AllExceptionsFilter`
+- Throw appropriate NestJS exceptions: `BadRequestException`, `UnauthorizedException`, etc.
+- Include meaningful error messages
+- Log errors appropriately without exposing sensitive information
+
+### Logging & Monitoring
+
+- Use the `LoggingInterceptor` for request/response logging
+- Include proper error logging
+- Use structured logging format
+- Monitor performance metrics
+
+## Testing & Quality
+
+### Code Quality
+
+- Write clean, readable, and maintainable code
+- Use meaningful variable and function names
+- Include proper TypeScript types
+- Follow SOLID principles
+- Implement proper separation of concerns
+
+### Documentation
+
+- Include comprehensive Swagger documentation
+- Add JSDoc comments for complex business logic
+- Keep README and documentation up to date
+
+## Environment & Configuration
+
+### Configuration Management
+
+- Use `@nestjs/config` for environment variables
+- Implement proper configuration classes
+- Use different configs for development/production
+- Never commit sensitive data to version control
+
+### Dependencies & Packages
+
+- Use established, well-maintained packages
+- Keep dependencies up to date
+- Use proper version pinning
+- Include security scanning
+
+## Code Style Preferences
+
+### General Style
+
+- Use TypeScript strict mode
+- Prefer `const` over `let` when possible
+- Use async/await over Promises
+- Implement proper error handling in async functions
+- Use meaningful commit messages
+
+### Import Organization
+
+- Group imports: NestJS core, third-party, local imports
+- Use absolute imports when beneficial
+- Keep imports organized and clean
+
+Remember: Always prioritize security, performance, and maintainability. Follow the existing patterns in the codebase and maintain consistency across all modules.
+
+
